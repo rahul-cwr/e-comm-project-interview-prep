@@ -1,6 +1,7 @@
 import {  useEffect } from "react";
 import { useDispatch,useSelector } from "react-redux";
 import { fetchProducts } from "../store/productSlice";
+import ProductCard from "./ProductCard";
 
 function ProductList() {
     const dispatch = useDispatch();
@@ -69,11 +70,7 @@ dispatch(fetchProducts());
     }
   ];
 
-  //Function to add product to cart
-  const handleAddToCart = (productId) => {
-    // TODO: Implement add to cart functionality
-    console.log(`Add product ${productId} to cart`);
-  };
+  
 
   return (
     <section className="product-list-section">
@@ -84,31 +81,7 @@ dispatch(fetchProducts());
 
       <div className="products-grid">
         {filteredItems.map((product) => (
-          <div key={product.id} className="product-card">
-            <div className="product-image">
-              {product.thumbnail ? (
-                <img src={product.thumbnail} alt={product.title} />
-              ) : (
-                <span className="product-placeholder">📦</span>
-              )}
-            </div>
-
-            <div className="product-info">
-              <div className="product-category">{product.category}</div>
-              <h3 className="product-name">{product.title}</h3>
-              <p className="product-description">{product.description}</p>
-            </div>
-
-            <div className="product-footer">
-              <span className="product-price">${product.price}</span>
-              <button 
-                className="add-to-cart-btn"
-                onClick={() => handleAddToCart(product)}
-              >
-                Add to Cart
-              </button>
-            </div>
-          </div>
+          <ProductCard product={product}  />
         ))}
       </div>
     </section>

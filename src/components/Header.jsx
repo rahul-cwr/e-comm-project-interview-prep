@@ -1,11 +1,10 @@
-import { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
+import { useSelector } from 'react-redux';
 
-function Header() {
+function Header({onPageChange}) {
     //const theme = 'light'
     const {theme, toggleTheme} = useTheme();
-  const [cartCount, setCartCount] = useState(0);
-
+   const {items} = useSelector((state) => state.cart);
 
   // Function to handle cart click
   const handleCartClick = () => {
@@ -39,12 +38,12 @@ function Header() {
 
           <button 
             className="cart-button" 
-            onClick={handleCartClick}
+            onClick={() => onPageChange('cart')}
             aria-label="Shopping cart"
           >
             <span className="cart-icon">🛒</span>
             <span>Cart</span>
-            {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+            {items.length > 0 && <span className="cart-count">{items.length}</span>}
           </button>
         </div>
       </div>

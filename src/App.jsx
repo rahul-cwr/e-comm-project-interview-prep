@@ -18,7 +18,7 @@ const {theme} = useTheme();
   return (
    
     <div data-theme={theme}>
-      <Header />
+      <Header  onPageChange={(page) => setCurrentPage(page)} />
       
       <main className="container">
         {currentPage === 'home' ? (

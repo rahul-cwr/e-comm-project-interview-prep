@@ -1,56 +1,49 @@
+import { useDispatch, useSelector } from "react-redux";
+import { removeItem, updateQuantity } from "../store/cartSlice";
+
 function Cart() {
   // Dummy cart items
-  const cartItems = [
-    {
-      id: 1,
-      name: 'Product in Cart 1',
-      category: 'Electronics',
-      price: 99.99,
-      quantity: 2,
-      image: null
-    },
-    {
-      id: 2,
-      name: 'Product in Cart 2',
-      category: 'Fashion',
-      price: 149.99,
-      quantity: 1,
-      image: null
-    }
-  ];
+  const {items} = useSelector((state) => state.cart);
+  const dispatch = useDispatch();
+  
 
   // Calculate subtotal
   const calculateSubtotal = () => {
+    return items.reduce((acc, item) => acc + item.price * item.quantity, 0);
     // TODO: Implement subtotal calculation
-    return 0;
   };
 
   const calculateTax = () => {
+    return calculateSubtotal() * 0.1; // Example: 10% tax
     // TODO: Implement tax calculation
-    return 0;
   };
 
   const calculateTotal = () => {
+    return calculateSubtotal() + calculateTax();
     // TODO: Implement total calculation
-    return 0;
   };
 
   // Function to increase quantity
-  const handleIncreaseQuantity = (itemId) => {
+  const handleIncreaseQuantity = (item) => {
+    dispatch(updateQuantity({
+      productId: item.id,
+      quanity: item.quantity + 1
+    }));
     // TODO: Implement increase quantity functionality
-    console.log(`Increase quantity for item ${itemId}`);
   };
 
   // Function to decrease quantity
-  const handleDecreaseQuantity = (itemId) => {
-    // TODO: Implement decrease quantity functionality
-    console.log(`Decrease quantity for item ${itemId}`);
+  const handleDecreaseQuantity = (item) => {
+   dispatch(updateQuantity({
+      productId: item.id,
+      quanity: item.quantity - 1
+    }));
   };
 
   // Function to remove item from cart
   const handleRemoveItem = (itemId) => {
+    dispatch(removeItem(itemId));
     // TODO: Implement remove item functionality
-    console.log(`Remove item ${itemId} from cart`);
   };
 
   // Function to proceed to checkout
@@ -65,14 +58,14 @@ function Cart() {
     console.log('Continue shopping');
   };
 
-  const isEmpty = cartItems.length === 0;
+  const isEmpty = items.length === 0;
 
   return (
     <div className="cart-page">
       <div className="cart-header">
         <h1 className="section-title">Shopping Cart</h1>
         {!isEmpty && (
-          <p className="section-subtitle">{cartItems.length} items in your cart</p>
+          <p className="section-subtitle">{items.length} items in your cart</p>
         )}
       </div>
 
@@ -88,25 +81,25 @@ function Cart() {
       ) : (
         <div className="cart-content">
           <div className="cart-items">
-            {cartItems.map((item) => (
+            {items.map((item) => (
               <div key={item.id} className="cart-item">
                 <div className="cart-item-image">
-                  {item.image ? (
-                    <img src={item.image} alt={item.name} />
+                  {item.thumbnail ? (
+                    <img src={item.thumbnail} alt={item.title} />
                   ) : (
                     <span className="cart-item-placeholder">📦</span>
                   )}
                 </div>
 
                 <div className="cart-item-details">
-                  <h3 className="cart-item-name">{item.name}</h3>
-                  <p className="cart-item-category">{item.category}</p>
+                  <h3 className="cart-item-name">{item.title}</h3>
+                  {/* <p className="cart-item-category">{item.category}</p> */}
                   
                   <div className="cart-item-actions">
                     <div className="quantity-controls">
                       <button 
                         className="quantity-btn"
-                        onClick={() => handleDecreaseQuantity(item.id)}
+                        onClick={() => handleDecreaseQuantity(item)}
                         aria-label="Decrease quantity"
                       >
                         −
@@ -114,7 +107,7 @@ function Cart() {
                       <span className="quantity-value">{item.quantity}</span>
                       <button 
                         className="quantity-btn"
-                        onClick={() => handleIncreaseQuantity(item.id)}
+                        onClick={() => handleIncreaseQuantity(item)}
                         aria-label="Increase quantity"
                       >
                         +
